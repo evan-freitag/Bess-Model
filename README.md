@@ -30,4 +30,4 @@ Windows blocks macros in downloaded files. Right-click the `.xlsm`, choose **Pro
 
 ## Version
 
-1.0.5. The workbook's **Change Log** tab lists changes from 1.0 onwards.
+1.0.8. The workbook's **Change Log** tab lists changes from 1.0 onwards.

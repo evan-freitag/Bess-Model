@@ -2,7 +2,7 @@
 
 A 30 × Tesla Megapack 2 XL battery (29.37 MW / 117.48 MWh) in CAISO, node ADCC_2_N001. There are two parts:
 
-- **`Project Friday Model 1.0.5.xlsm`** is the Excel project finance model. It holds the inputs, scenarios, cash flow, debt, tax and returns.
+- **`Project Friday Model 1.0.8.xlsm`** is the Excel project finance model. It holds the inputs, scenarios, cash flow, debt, tax and returns.
 - **`code_v2.py`** is the Python dispatch backtest. Every 5 minutes it solves a 48-hour optimisation over real CAISO prices, choosing energy arbitrage, Regulation Up/Down and Spin around the Resource Adequacy commitments. It covers July 2023 to June 2026, which is 315,048 steps. Its monthly results feed the workbook's revenue.
 
 This is a demonstration model, not an investment recommendation. Placeholder assumptions are noted in the workbook.
@@ -13,7 +13,7 @@ Keep these four in the **same folder**:
 
 | File | What it is |
 |---|---|
-| `Project Friday Model 1.0.5.xlsm` | The model, with the macros that run and import the Python results |
+| `Project Friday Model 1.0.8.xlsm` | The model, with the macros that run and import the Python results |
 | `code_v2.py` | The dispatch backtest |
 | `caiso_energy_and_as_5min.csv` | CAISO 5-minute energy prices and hourly AS prices, 2023-07 to 2026-06 |
 | `requirements.txt` | Python packages |
@@ -35,7 +35,7 @@ You need **Windows** and **Excel for Windows**. The macros don't run on a Mac.
    ```
    py -m pip install -r requirements.txt
    ```
-3. **Unblock the workbook.** Windows blocks macros in downloaded files: right-click `Project Friday Model 1.0.5.xlsm`, choose **Properties**, tick **Unblock**, then OK. Without this, Excel shows a red "Microsoft has blocked macros" bar and the buttons do nothing.
+3. **Unblock the workbook.** Windows blocks macros in downloaded files: right-click `Project Friday Model 1.0.8.xlsm`, choose **Properties**, tick **Unblock**, then OK. Without this, Excel shows a red "Microsoft has blocked macros" bar and the buttons do nothing.
 4. Open the workbook and click **Enable Content** if Excel asks.
 
 ## Running it
