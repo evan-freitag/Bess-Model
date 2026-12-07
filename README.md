@@ -20,7 +20,7 @@ A project finance model for a standalone Battery Energy Storage System (BESS) in
 
 
 
-- **Dispatch (Python):** `code_v2.py` acts as the plant's Energy Management System (EMS). For every 5-minute step from Q3 2023 to Q2 2026 (315,048 steps), it solves a 48-hour optimisation to decide whether to charge, discharge or hold capacity for AS, while always meeting the RA commitment.
+- **Dispatch (Python):** `code_v2.py` acts as the plant's Energy Management System (EMS). For every 5-minute step from Q3 2023 to Q2 2026 (315,048 steps), it solves a 48-hour optimization to decide whether to charge, discharge or hold capacity for AS, while always meeting the RA commitment. Price data is sourced from CAISO node ADCC_2_N00.
 - **Few Python inputs on purpose:** the run takes 10–50 minutes depending on the machine, so it reads only a few inputs. Most commercial assumptions are applied in Excel as haircuts and adders, so they change instantly with no re-run.
 - **Re-run check:** if an input that Python reads changes, the model warns the user and fails a check until the simulation is re-run. Python can be run and imported from buttons in the workbook without closing Excel.
 - **Forecast:** revenue after June 2026 repeats the three-year cycle, with price escalation, a widening buy/sell spread and scenario factors applied on top.
