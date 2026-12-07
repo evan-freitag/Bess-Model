@@ -57,7 +57,7 @@ The **Cover Sheet** has the contents, the colour key and the headline results. A
 
 All three hold the same model and give the same results. They differ only in what can be changed:
 
-- **excel-only:** a fixed snapshot.
+- **excel-only:** scenario analysis disabled. 
 - **excel-with-macros:** can switch between the eight scenario cases.
 - **full:** can also change dispatch inputs (plant size, RTE, the RA schedule) and re-run Python.
 
@@ -65,10 +65,10 @@ All three hold the same model and give the same results. They differ only in wha
 
 ## Assumptions and limitations
 
-- **Perfect foresight within 48 hours:** the dispatch sees actual historic prices across its look-ahead window, so simulated revenue is an upper bound on what a real operator would earn. The model's haircuts are there to bring it down to a realistic level.
+- **Perfect foresight within 48 hours:** the dispatch sees actual historic prices across its look-ahead window, so simulated arbitrage revenue is an optimistic case on what a real operator would earn. The model's haircuts are there to bring it to a desired level.
 - **Price taker:** the battery doesn't move the market prices it trades against.
-- **History repeats:** long-term revenue is built from the 2023–2026 price cycle with escalation, not from a fundamental price forecast.
-- **Tax equity is simplified:** the investor is assumed large enough to use all tax benefits as they arise, and the tax equity case carries no senior debt.
+- **History repeats:** long-term arbitrage and AS revenue is built from the  Q2 2023 - Q3 2026 price cycle with escalation haircuts.
+- **Tax equity:** the investor is assumed large enough to use all tax benefits as they arise, and the tax equity case carries no senior project level debt.
 - **Placeholder inputs:** some cost and commercial inputs are placeholders and are noted as such in the workbook. With real quotes and contracts they would be filled in the same way.
 
 ## About
