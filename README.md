@@ -1,42 +1,30 @@
 # Project Friday: BESS revenue and project finance model
 
-A project finance model for a standalone Battery Energy Storage System (BESS) in California: 30 Tesla Megapack 2 XL units, 29.4 MW / 117.5 MWh, at CAISO node ADCC_2_N001. In the industry, a specialist consultant normally forecasts the revenue. Here it comes from a Python dispatch simulation over three years of real CAISO prices. The Excel model turns that revenue into a full project finance case: construction, senior debt, tax, ITC sale, tax equity, eight scenario cases and integrity checks.
-
-This is a portfolio project, not a live deal or an investment recommendation.
+A project finance model for a standalone Battery Energy Storage System (BESS) in California: 30 Tesla Megapack 2 XL units, 29.4 MW / 117.5 MWh. Revenue is generated from a Python simulation over three years of real CAISO prices. This is a portfolio project, not a live deal or an investment recommendation.
 
 ![Annual revenue stack, Base case](docs/revenue-stack.png)
 
 ## The project
 
-- **Size and cost:** a small-to-medium facility for its area. Total uses at COD are about **$65M**, including about $59M of capex, capitalised interest, financing fees and reserve funding.
+- **Size and cost:** a small-to-medium facility for its area. Total uses at COD are about **$65M**
 - **Timeline:** construction through COD in January 2028, then a **22-year operating life**.
-- **Debt:** senior debt of about $31M (47% of total uses), a 12-year tenor at 7.5%, and a 1.30x DSCR covenant. It has a DSRA, a maintenance reserve and a cash reserve.
+- **Debt:** senior debt of about $31M (47% of total uses), a 12-year tenor at 7.5%, and a 1.30x DSCR covenant. It has a DSRA, a maintenance reserve and a cash distribution reserve.
 - **Tax:** a **40% investment tax credit** on eligible capex, sold at a discount shortly after COD. Most capex also qualifies for bonus depreciation, which creates a large NOL carried forward against later income.
 - **Tax equity:** the project can instead be financed through a **partnership flip**, which has its own tab. The investor is sized to hit its target IRR.
 
 ## Revenue streams
 
-1. **Resource Adequacy (RA):** a capacity payment for being available to the grid at set hours in each month, whether or not energy is sold. In practice this is contracted for 5–10+ years.
+1. **Resource Adequacy (RA):** a capacity payment for being available to the grid at set hours in each month, whether or not energy is sold. 
 2. **Energy arbitrage:** buying power when it's cheap and selling it when it's expensive, while keeping enough charge to meet the RA obligation.
 3. **Ancillary services (AS):** payment for holding capacity in reserve to keep the grid stable (Regulation Up/Down and Spin), awarded in hourly blocks.
 
-## How it works
 
-```mermaid
-flowchart LR
-    A["CAISO prices<br/>5-min energy, hourly AS<br/>Jul 2023 – Jun 2026"] --> B["code_v2.py<br/>48-hour optimisation<br/>every 5 minutes"]
-    R["RA schedule and plant<br/>inputs from Excel"] --> B
-    B --> C["Monthly revenue<br/>by stream"]
-    C --> D["Revenue Forecast<br/>escalation, haircuts,<br/>scenario factors"]
-    D --> E["Monthly Cash Flow<br/>opex, debt, tax, ITC,<br/>reserves"]
-    E --> F["Outputs, Charts,<br/>Tax Equity, Checks"]
-```
 
 - **Dispatch (Python):** `code_v2.py` acts as the plant's Energy Management System (EMS). For every 5-minute step from Q3 2023 to Q2 2026 (315,048 steps), it solves a 48-hour optimisation to decide whether to charge, discharge or hold capacity for AS, while always meeting the RA commitment.
 - **Few Python inputs on purpose:** the run takes 10–50 minutes depending on the machine, so it reads only a few inputs. Most commercial assumptions are applied in Excel as haircuts and adders, so they change instantly with no re-run.
 - **Re-run check:** if an input that Python reads changes, the model warns the user and fails a check until the simulation is re-run. Python can be run and imported from buttons in the workbook without closing Excel.
 - **Forecast:** revenue after June 2026 repeats the three-year cycle, with price escalation, a widening buy/sell spread and scenario factors applied on top.
-- **Speed:** the three years are split into two-week chunks solved in parallel. A seam check makes the stitched result identical to one long sequential run. This cut run time from over 2 hours to about 10 minutes on a 24-core machine.
+
 
 ![Typical August day: dispatch, state of charge and price](docs/typical-day-august.png)
 
